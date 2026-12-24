@@ -1,0 +1,33 @@
+{
+  "name": "eng-analysis",
+  "version": "3.0.2",
+  "description": "AI code reviews grounded in fourteen classic engineering books — decay risk diagnostics with book citations, severity labels, and five analysis modes (PR review, architecture audit, tech debt, test quality and health dashboard), plus independent Lean contract verification",
+  "license": "MIT",
+  "keywords": [
+    "code-quality",
+    "code-review",
+    "code-analysis",
+    "mythical-man-month",
+    "architecture",
+    "tech-debt",
+    "test-quality"
+  ],
+  "skills": "./skills/",
+  "commands": [],
+  "interface": {
+    "displayName": "Engineering Analysis",
+    "shortDescription": "Revisión, arquitectura, deuda, pruebas, salud y verificación local",
+    "longDescription": "AI-powered code quality diagnosis grounded in fourteen classic software engineering books (The Mythical Man-Month, A Philosophy of Software Design, Refactoring, and more). Produces decay-risk findings in Iron Law form — Symptom → Source → Consequence → Remedy — with book citations, severity labels, and five analysis modes: PR review, architecture audit, tech debt assessment, test quality review, health dashboard. The eng-proof skill checks explicit contracts for supported Python, Bash, Go, Java and JavaScript source forms with Lean 4. It reports a checked proof, a checked counterexample, or an unverified result.",
+    "category": "Coding",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": [
+      "Usa $eng-diff para revisar el diff local de esta rama frente a main sin acceder a la red.",
+      "Usa $eng-suite para buscar errores que podrían escapar a las pruebas locales.",
+      "Usa $eng-audit para rastrear dependencias y ciclos en el código local."
+    ],
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg"
+  }
+}

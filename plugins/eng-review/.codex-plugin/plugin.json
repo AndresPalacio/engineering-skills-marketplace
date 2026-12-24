@@ -1,0 +1,21 @@
+{
+  "name": "eng-review",
+  "version": "1.8.1",
+  "description": "Revisión por riesgo con verificación independiente, auditoría de deuda y reglas de equipo. Contrasta las migraciones con la arquitectura solicitada y el producto entregado.",
+  "author": {
+    "name": "AndresPalacio"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Revisión y reglas",
+    "shortDescription": "Verifica hallazgos y convierte feedback en reglas",
+    "longDescription": "Revisión por riesgo con verificación independiente, auditoría de deuda y reglas de equipo. Contrasta las migraciones con la arquitectura solicitada y el producto entregado.",
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "Usa $eng-review para revisar el cambio con $eng-diff si está instalado. Contrasta cada hallazgo con el contrato, los efectos y las guías sin editar el proyecto.",
+      "Usa $eng-feedback para evaluar cada regla antes de escribirla. Contrasta el requisito, un fallo y una excepción válida. Descarta las costumbres sin respaldo y deja pendientes las dudas. Muéstrame solo los cambios justificados.",
+      "Usa $eng-health para priorizar la deuda de este módulo."
+    ]
+  }
+}

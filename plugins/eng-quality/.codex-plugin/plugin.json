@@ -1,0 +1,21 @@
+{
+  "name": "eng-quality",
+  "version": "1.7.0",
+  "description": "Evalúa alternativas de diseño, comprueba ejemplos desde el consumidor y distingue qué fallos pueden escapar a una suite verde.",
+  "author": {
+    "name": "AndresPalacio"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Diseño, documentación y pruebas",
+    "shortDescription": "Contrasta diseño, ejemplos y pruebas de regresión",
+    "longDescription": "Evalúa alternativas de diseño, comprueba ejemplos desde el consumidor y distingue qué fallos pueden escapar a una suite verde.",
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "Usa $eng-design para comparar las dos propuestas.",
+      "Usa $eng-docs para verificar los ejemplos del README.",
+      "Usa $eng-test para demostrar qué regresión pasaría la suite."
+    ]
+  }
+}

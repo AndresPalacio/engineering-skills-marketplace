@@ -1,0 +1,15 @@
+# Local replay for batch contracts
+
+Use [verify-guide.md](verify-guide.md) to select a supported profile. The [batch verifier](scripts/verify_batch.py) checks exact source or archive identities before constructing its model. Only use trusted inputs already supplied locally. Do not fetch wheels, source checkouts or dependencies. If a required artifact is unavailable, report the missing input and leave the corresponding claim unverified. Run untrusted code only in an isolated environment without credentials or network.
+
+## Native checks
+
+For each available original and repaired program, isolate four cases with distinct regular files in order `first`, `middle`, `last`. Establish a successful update. Then fail exactly one position at a time. Reset the directory between runs. Capture exit status, ordered opens for writing, replacements, deletions and the final bytes of every target and configuration file. A successful control must really modify the intended data. Compare original and repaired results independently with the certified claim. Report a failed native replay even if a certificate validates.
+
+- **tbump and bumpver.** Use UTF-8 with LF, each target containing `version = 1.0.0`. Replace the failing line with `version absent`. For tbump use `--only-patch --non-interactive 2.0.0`, version.current set to 1.0.0, the named major/minor/patch digit groups separated by literal dots, git templates `Bump to {new_version}` and `v{new_version}` and one file.src entry per target. For bumpver set current_version to 1.0.0, version_pattern to MAJOR.MINOR.PATCH, disable commit, tag and push, set each file pattern to `version = {version}` and use `update --no-fetch --set-version 2.0.0`.
+- **Punch, rpl and sedeuce.** Use three .txt targets with `Version 1.0.0` and one failing case containing `Version 0.9.0`, all with LF. Punch uses `--part major`, initial integer major, minor, patch values 1, 0, 0 in `punch_version.py`, configuration version 1, serializer `{{major}}.{{minor}}.{{patch}}`, the ordered file list and the same three version components. Treat executable configuration as code. Check rename events on one filesystem for rpl and removal plus installation events for sedeuce.
+- **Python formatters and import tools.** Use distinct .py files that the selected tool actually changes. Omit the first, middle or last file for failure cases. Compare untouched files, error handling and write order. Preserve the exact version and flags in the profile and keep preflight failures separate from write-time failures.
+
+## Local tooling
+
+Use a local Lean distribution with its library tree. Set `ENG_LEAN_BIN` to the absolute path of its native executable if needed. Do not select an installer shim. Python 3 and Node must already be available. Use [run.mjs](scripts/run.mjs) with the original source and an independent JSON contract. Its exit codes are 0 for verified, 1 for a certified counterexample and 2 for unverified. Record the checked domain and certificate replay separately from the native program runs.

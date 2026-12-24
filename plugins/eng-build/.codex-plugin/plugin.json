@@ -1,0 +1,20 @@
+{
+  "name": "eng-build",
+  "version": "1.7.2",
+  "description": "Planifica y desarrolla por iteraciones. Comprueba el efecto real, los casos válidos y la integración de las migraciones en el producto entregado.",
+  "author": {
+    "name": "AndresPalacio"
+  },
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Planificación y desarrollo",
+    "shortDescription": "Del requisito a la implementación verificada",
+    "longDescription": "Planifica y desarrolla por iteraciones. Comprueba el efecto real, los casos válidos y la integración de las migraciones en el producto entregado.",
+    "category": "Developer Tools",
+    "defaultPrompt": [
+      "Usa $eng-plan para contrastar la petición con las reglas vigentes y definir criterios de aceptación.",
+      "Usa $eng-develop para evaluar las reglas aplicables antes de escribir código, resolver el incidente y verificar el resultado."
+    ]
+  }
+}
