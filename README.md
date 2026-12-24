@@ -104,4 +104,8 @@ Las skills indican trabajar sin consultar servicios externos. Para clones parcia
 
 La revisión estática usa los archivos incluidos. Algunos análisis requieren herramientas ya instaladas en el equipo. La [guía de validación](tests/README.md) detalla los requisitos, las pruebas de integridad y los controles de ejecución.
 
-Licencia: [MIT](LICENSE).
+## Origen y licencia
+
+`eng-analysis` es una adaptación de brooks-lint, de hyhmrright (`hyhmrright/brooks-lint` en GitHub), publicado con licencia MIT. Los demás plugins son una capa propia sobre ese motor.
+
+Licencia: [MIT](LICENSE), con los avisos de copyright de ambos proyectos.

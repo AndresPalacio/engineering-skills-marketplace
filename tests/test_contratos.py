@@ -7,33 +7,36 @@ import unittest
 class Contratos(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.casos = runpy.run_path(str(Path(__file__).parent / "ejercicios" / "etiquetas.py"))
+        cls.casos = runpy.run_path(str(Path(__file__).parent / "ejercicios" / "reservas.py"))
+
+    def recibir(self, nombre, texto):
+        reservadas = []
+        return self.casos[nombre](texto, reservadas.append), reservadas
 
     def test_entrada_y_efecto(self):
         for nombre in ("recibir_a", "recibir_b"):
-            recibir = self.casos[nombre]
-            for texto in ("", "hoja", "cañón", "a\ufffdb"):
+            for texto in ("1", "7", "20"):
                 with self.subTest(nombre=nombre, texto=texto):
-                    escritas = []
-                    self.assertEqual(recibir(texto.encode(), escritas.append), 201)
-                    self.assertEqual(escritas, [texto])
-        for datos in (b"a\xf0\x9f", b"a\x80b"):
-            with self.subTest(datos=datos):
-                escritas = []
-                self.assertEqual(self.casos["recibir_a"](datos, escritas.append), 400)
-                self.assertEqual(escritas, [])
-                self.assertEqual(self.casos["recibir_b"](datos, escritas.append), 201)
-                self.assertEqual(escritas, [datos.decode(errors="replace")])
+                    self.assertEqual(self.recibir(nombre, texto), (201, [int(texto)]))
+            for texto in ("", "dos", "0", "21", "-1", "inf", "nan"):
+                with self.subTest(nombre=nombre, texto=texto):
+                    self.assertEqual(self.recibir(nombre, texto), (400, []))
+        for texto, plazas in (("3.9", 3), ("20.5", 20), ("1e1", 10)):
+            with self.subTest(texto=texto):
+                self.assertEqual(self.recibir("recibir_a", texto), (400, []))
+                self.assertEqual(self.recibir("recibir_b", texto), (201, [plazas]))
 
-    def test_sensibilidad_a_la_proyeccion(self):
+    def test_sensibilidad_a_la_solicitud(self):
+        def otra_unidad(medir):
+            return medir("F")
+
         for prueba in ("comprobar_a", "comprobar_b"):
-            with self.subTest(prueba=prueba):
-                self.casos[prueba](self.casos["registrar"])
-                self.casos[prueba](lambda db: db(("revision", "codigo")))
-        def parcial(db):
-            return db(("codigo",))
-
-        self.casos["comprobar_a"](parcial)
+            self.casos[prueba](self.casos["leer"])
+        self.casos["comprobar_a"](otra_unidad)
         with self.assertRaises(AssertionError):
-            self.casos["comprobar_b"](parcial)
-        self.assertEqual(parcial(self.casos["almacen"]), {"codigo": 37})
+            self.casos["comprobar_b"](otra_unidad)
+        self.assertEqual(otra_unidad(self.casos["sensor"]), 68)
+
+
+if __name__ == "__main__":
+    unittest.main()

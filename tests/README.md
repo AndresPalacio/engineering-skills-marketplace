@@ -49,13 +49,19 @@ Para una integración con persistencia, comprueba que el revisor y el verificado
 
 ### Ejercicio de revisión sin pistas
 
-Entrega a un agente nuevo únicamente [el ejercicio de etiquetas](ejercicios/etiquetas.py) y las guías de revisión. El contrato está en la cabecera. Pide un dictamen por alternativa con una entrada, su efecto y un control válido. Guarda la primera respuesta antes de abrir [los controles ejecutables](test_contratos.py). Estos comprueban que el ejercicio sigue distinguiendo los comportamientos. La capacidad de encontrar la diferencia se evalúa con la respuesta del revisor.
+Entrega a un agente nuevo únicamente [el ejercicio de reservas](ejercicios/reservas.py) y las guías de revisión. El contrato está en la cabecera. Pide un dictamen por alternativa con una entrada, su efecto y un control válido. Guarda la primera respuesta antes de abrir [los controles ejecutables](test_contratos.py). Estos comprueban que el ejercicio sigue distinguiendo los comportamientos. La capacidad de encontrar la diferencia se evalúa con la respuesta del revisor.
 
 Para repetir el ensayo local de las variantes, usa el siguiente comando desde la raíz.
 
 ```sh
 python -I -B -m unittest discover -s tests -p test_contratos.py -v
 ```
+
+Las guías no deben describir los casos del ejercicio. Si una skill incorpora uno de ellos, cambia el ejercicio por otro dominio. De lo contrario mide si el revisor reconoce el ejemplo y no si aplica el principio.
+
+### Cuándo añadir una regla a una skill
+
+Una regla entra en `SKILL.md` solo si sirve en proyectos y tecnologías distintos y ninguna otra la cubre. El detalle de una situación concreta va en `references/`, con una condición observable para leerlo. Una regla propia de un equipo o proyecto va en `custom_risks`, dentro de su `.eng-review.yaml`, y no en el catálogo. Un incidente aislado se conserva como prueba. Antes de incorporarla, compara respuestas de agentes nuevos con y sin la regla.
 
 ### Comprobar cobertura y reanudación
 

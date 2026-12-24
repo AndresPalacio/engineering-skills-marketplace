@@ -22,15 +22,13 @@ Selecciona el caso más pequeño que distinga la implementación correcta de un 
 ## Probar en el límite adecuado
 
 - Conserva el componente que decide el resultado. Si un doble ya devuelve la decisión buscada, desplázalo hacia la dependencia externa. Comprueba la firma, la forma de los datos y los errores de la versión usada. Confirma que la aplicación llama al doble instalado.
-- Cuando la solicitud determina qué devuelve el doble, cambia una sola opción, como las columnas de retorno o la fuente de datos. Si el doble siempre devuelve la fila completa, verifica qué respuesta habría dado el controlador real con esa opción. Conserva una selección equivalente con orden distinto y dos entradas válidas con valores diferentes.
-- Cuenta los efectos desde fuera del doble. Una aserción dentro de una llamada omitida o de una condición que comprueba la presencia de la propia cláusula exigida puede desaparecer junto con el comportamiento. Prueba omitir y duplicar una llamada. Comprueba también que un cambio de formato sin efectos sigue pasando.
+- Un doble debe responder a lo que se le pide. Si devuelve lo mismo cuando cambia la solicitud, puede ocultar un defecto. Varía una opción y compara con lo que haría la dependencia real. Cuenta los efectos desde fuera del doble.
 - Si importa el formato, atraviesa la ruta o el cliente que transforma la entrada. Distingue un objeto en memoria del mensaje recibido y una orden enviada de un cambio persistido.
-- En una prueba de persistencia, usa una instancia desechable por agente con el esquema del producto. Repite con el motor la entrada que ejercitó el doble. Comprueba valores nulos y falsos, límites de tipo, ausencia y conflictos. Cuenta las escrituras fuera del doble y verifica el estado desde otra conexión. Si no puedes ejecutar esta parte, deja abierto el efecto en almacenamiento.
-- Cuando una migración debe conservar información, parte del esquema anterior con registros creados antes de actualizar. Comprueba su lectura tras aplicar la migración real. En una copia aislada omite solo la transferencia inicial y repite la suite. Si la variante sobrevive, registra la brecha de pruebas por separado del resultado de la actualización real.
-- Para lotes con progreso compartido, omite una clave esperada en una respuesta válida y comprueba qué se vuelve a solicitar y qué se recupera. Compara claves y valores con una expectativa independiente del filtro bajo prueba. Conserva un caso de ausencia permitida cuando el contrato lo contemple.
 - Si una misma garantía se promete en varias operaciones, identifica qué entrada puede cambiar la decisión en cada una. Comprueba si otra prueba ya la protege antes de extender a todas las operaciones la cobertura observada en una de ellas.
 - Para límites, prueba ambos lados y el valor exacto. Para una secuencia, cambia una condición cada vez. Para concurrencia, controla los eventos con barreras o relojes de prueba, limita la espera y garantiza la liberación de recursos aun si falla la aserción. Una intercalación inalcanzable deja ese escenario sin demostrar.
 - Si hay intermitencia, conserva semilla, orden y entorno del primer fallo. Compara aislado y en conjunto. Acota las repeticiones y cambia una variable por ensayo. Una repetición exitosa no explica la causa.
+
+Si la prueba toca almacenamiento, conserva datos al migrar o procesa lotes con progreso compartido, lee [pruebas con estado persistente](references/estado-persistente.md).
 
 ## Comprobar la sensibilidad
 

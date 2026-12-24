@@ -1,6 +1,6 @@
 {
   "name": "eng-quality",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "Evalúa alternativas de diseño, comprueba ejemplos desde el consumidor y distingue qué fallos pueden escapar a una suite verde.",
   "author": {
     "name": "AndresPalacio"

@@ -1,6 +1,6 @@
 {
   "name": "eng-review",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "description": "Revisión por riesgo con verificación independiente, auditoría de deuda y reglas de equipo. Contrasta las migraciones con la arquitectura solicitada y el producto entregado.",
   "author": {
     "name": "AndresPalacio"

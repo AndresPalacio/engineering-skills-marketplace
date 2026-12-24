@@ -35,46 +35,17 @@ Reproduce el caso mínimo y un control válido variando una sola condición. Com
 
 ## Comprobar la entrada original
 
-Si el contrato obliga a rechazar una entrada, busca la primera transformación que podría ocultar el defecto. Repite el caso desde los bytes o parámetros que recibe el consumidor. Conserva la entrada, el valor tras la transformación, la respuesta y el número de efectos, incluido el primer intento prohibido.
+Si el contrato obliga a rechazar una entrada, repite el caso desde lo que envía el consumidor, antes de cualquier transformación. Busca una entrada inválida que, ya transformada, sea indistinguible de una válida. Comprueba la respuesta y que no hubo efectos. Conserva como control una entrada válida parecida. Por ejemplo, un decodificador permisivo puede ocultar bytes inválidos.
 
-- Si se exige UTF-8 válido, enfrenta una secuencia truncada y un carácter de sustitución U+FFFD codificado correctamente. Un decodificador permisivo puede entregar el mismo texto en ambos casos. Distingue un escape mal formado de unos escapes válidos que representan bytes inválidos. Comprueba si una capa anterior ya rechaza la entrada.
-- Si se exige un único documento, prueba una entrada truncada y otra válida seguida de contenido adicional. Conserva como control los espacios finales permitidos. Delimita el caso cuando el lector admite una secuencia de documentos.
-- Si omitir un campo conserva el valor pero un nulo se rechaza, acompaña el nulo de otro campo válido. Compara la fila completa con una petición que solo omita esa clave. Si el contrato permite borrar mediante nulos, usa esa operación como control.
+## Ampliar según el caso
 
-## Comprobar el producto entregado
+Lee solo la guía cuya condición se cumpla.
 
-En una migración, contrasta incluso un dictamen favorable con la petición original del usuario. Precisa qué aplicación debe ofrecer la función y qué separaciones se autorizaron.
-
-Si se migra la aplicación completa, reconstruye sus responsabilidades desde el origen. Revisa, si existen, lanzadores y procesos secundarios, tareas periódicas, reintentos, exclusión de ejecuciones simultáneas, importaciones, datos y configuración. Para cada una contrasta la evidencia original con la activación y el efecto en destino o con una omisión acordada. Una llamada manual no demuestra que una tarea se ejecute automáticamente.
-
-- Incluye las capacidades que el entorno de origen proporciona sin declaraciones explícitas, como métodos HTTP, documentación o esquemas generados. Comprueba el acceso de un consumidor y el contenido servido. Distingue los contratos publicados de los detalles internos.
-- Si hay un único responsable de una tarea, verifica el relevo durante una operación en curso. En el entorno de prueba, pausa al primero antes de confirmar el efecto, transfiere la responsabilidad, deja que ambos terminen y comprueba el resultado persistido. Que dos arranques no puedan coincidir no garantiza que el anterior pierda el permiso de escritura.
-
-1. Desde el arranque de la versión base, sigue la actualización hasta el punto de entrada que distribuye el candidato. Comprueba el empaquetado, las dependencias activas, las migraciones aplicables y el enrutamiento efectivo. Identifica dónde se conecta o se pierde la función.
-2. Reproduce en esa entrega una operación previa que deba conservarse y otra nueva. Comprueba sus efectos desde los accesos previstos. Un cambio de punto de entrada puede mantener ambas y un servicio separado puede ser el destino solicitado.
-3. Si la aplicación requerida no ofrece la función y solo funciona un ejemplo paralelo, señala el incumplimiento aunque pasen sus pruebas. Si no puedes determinar qué ruta se activa, deja abierto el veredicto e indica qué falta.
-
-## Comprobar la cobertura de un lote
-
-Si se guarda progreso para varios elementos, identifica la unidad que debe quedar cubierta antes de avanzar. Traza por clave lo solicitado, recibido, confirmado y pendiente. Un lote no vacío con filas válidas puede estar incompleto. Un recuento idéntico puede esconder una sustitución.
-
-1. Compara una entrega completa con otra que omita solo una clave esperada y conserve las demás. Comprueba si esa ausencia está permitida, por ejemplo por calendario o por tratarse de una actualización incremental. Busca reintentos por clave o una cola de pendientes.
-2. Con progreso previo, observa el estado publicado y el límite confirmado después de la entrega parcial. Haz que el dato omitido esté disponible al reanudar. Calcula el intervalo de la próxima petición, incluido cualquier solapamiento. Elige un dato fuera del solapamiento si el contrato exige recuperarlo. Comprueba si todavía se solicita y si el consumidor lo recibe.
-3. Sin progreso previo, falla en el primer intento y reanuda tras una pausa mayor que la ventana habitual. Compara con el mismo fallo tras un éxito. Si el inicio se recalcula desde la fecha de regreso, señala qué intervalo concreto quedó atrás y si se había prometido recuperarlo.
-
-Distingue una pérdida demostrada, un retraso que el sistema corrige y una garantía sin especificar. No exijas que cada elemento tenga datos en cada período sin respaldo del contrato.
-
-## Contrastar la persistencia
-
-Si la respuesta depende de columnas generadas, pide una proyección parcial en una copia experimental y compara el doble con el controlador real. Comprueba una alternativa que devuelva el mismo conjunto completo en otro orden. Si solo falla la variante y la suite la acepta, atribuye la brecha a las pruebas y conserva el veredicto del producto original.
-
-- Comprueba el motor, versión, controlador y esquema que exige el producto. Usa únicamente instancias desechables con datos sintéticos o de prueba autorizados. Aísla el destino por agente y por candidato. Inspecciona el lanzador antes de ejecutar. Nunca reutilices credenciales o destinos de producción. Si falta un entorno adecuado, registra la comprobación pendiente y limita el dictamen al nivel observado.
-- Reproduce la entrada desde el consumidor real, incluida la serialización. Observa el estado anterior, la respuesta y el estado confirmado desde otra conexión. Para escrituras verifica el destinatario y una segunda fila intacta. Para lecturas contrasta ausencia, valor inesperado y error del motor. Repite el mismo caso que el doble y explica las diferencias. Una llamada al adaptador no prueba qué guardó la base ni qué respuesta recibió el cliente.
-- Si cambia la representación de un dato, compara lo que admite la entrada con lo que puede representar cada conversión hasta el almacenamiento y de vuelta. Prueba un valor aceptado por el lector que exceda el rango de la siguiente capa. Verifica si se rechaza de manera controlada. Para cortes inclusivos prueba el valor exacto y la unidad mínima aceptada a ambos lados, antes y después del redondeo del controlador.
-- Para fechas civiles, contrasta el mismo registro mediante la ruta anterior y la nueva. Si una capa introduce un instante, zona o calendario implícito, prueba una discontinuidad admitida por el contrato y un día ordinario. Distingue el valor guardado de su representación al leer. Evita atribuir un fallo de producto a una fecha excluida por el contrato.
-- Si la garantía incluye concurrencia, intercala las operaciones en conexiones diferentes y verifica la condición final. Distingue una comprobación de corrección de una medición de capacidad. Registra qué proceso creó cada recurso temporal y verifica su cierre.
-
-Si cambia el esquema y hay datos que conservar, aplica primero la versión base y crea filas representativas antes de actualizar. Verifica después los valores desde la interfaz activa, incluidos los nulos admitidos. Contrasta una escritura posterior para distinguir la copia inicial del mecanismo que mantiene datos nuevos. Separa el comportamiento de la migración real de la sensibilidad de la suite.
+| Condición | Guía |
+|---|---|
+| El cambio migra una función o una aplicación, o altera cómo se arranca o distribuye | [Producto entregado](references/producto-entregado.md) |
+| Se guarda progreso compartido para varios elementos | [Cobertura de un lote](references/lotes.md) |
+| El veredicto depende del motor, el controlador, el esquema, la conversión de datos o el aislamiento | [Persistencia](references/persistencia.md) |
 
 ## Emitir un veredicto por causa
 
