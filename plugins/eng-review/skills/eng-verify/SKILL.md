@@ -33,6 +33,14 @@ Reproduce el caso mínimo y un control válido variando una sola condición. Com
 
 **Ejemplo.** Se afirma que enviar `{"id":9}` a `POST /facturas/7/archivar` archiva la 9. Con ambas facturas activas y accesibles, prueba primero el cuerpo con ID 7. Restablece los datos y envía el 9 por la misma ruta. Si solo se archiva la 7 y el enrutador siempre impone ese ID, queda refutada la sustitución en esa ruta. Un estado 200 sin consultar ambas facturas deja el caso abierto.
 
+## Comprobar la entrada original
+
+Si el contrato obliga a rechazar una entrada, busca la primera transformación que podría ocultar el defecto. Repite el caso desde los bytes o parámetros que recibe el consumidor. Conserva la entrada, el valor tras la transformación, la respuesta y el número de efectos, incluido el primer intento prohibido.
+
+- Si se exige UTF-8 válido, enfrenta una secuencia truncada y un carácter de sustitución U+FFFD codificado correctamente. Un decodificador permisivo puede entregar el mismo texto en ambos casos. Distingue un escape mal formado de unos escapes válidos que representan bytes inválidos. Comprueba si una capa anterior ya rechaza la entrada.
+- Si se exige un único documento, prueba una entrada truncada y otra válida seguida de contenido adicional. Conserva como control los espacios finales permitidos. Delimita el caso cuando el lector admite una secuencia de documentos.
+- Si omitir un campo conserva el valor pero un nulo se rechaza, acompaña el nulo de otro campo válido. Compara la fila completa con una petición que solo omita esa clave. Si el contrato permite borrar mediante nulos, usa esa operación como control.
+
 ## Comprobar el producto entregado
 
 En una migración, contrasta incluso un dictamen favorable con la petición original del usuario. Precisa qué aplicación debe ofrecer la función y qué separaciones se autorizaron.
@@ -57,6 +65,8 @@ Si se guarda progreso para varios elementos, identifica la unidad que debe queda
 Distingue una pérdida demostrada, un retraso que el sistema corrige y una garantía sin especificar. No exijas que cada elemento tenga datos en cada período sin respaldo del contrato.
 
 ## Contrastar la persistencia
+
+Si la respuesta depende de columnas generadas, pide una proyección parcial en una copia experimental y compara el doble con el controlador real. Comprueba una alternativa que devuelva el mismo conjunto completo en otro orden. Si solo falla la variante y la suite la acepta, atribuye la brecha a las pruebas y conserva el veredicto del producto original.
 
 - Comprueba el motor, versión, controlador y esquema que exige el producto. Usa únicamente instancias desechables con datos sintéticos o de prueba autorizados. Aísla el destino por agente y por candidato. Inspecciona el lanzador antes de ejecutar. Nunca reutilices credenciales o destinos de producción. Si falta un entorno adecuado, registra la comprobación pendiente y limita el dictamen al nivel observado.
 - Reproduce la entrada desde el consumidor real, incluida la serialización. Observa el estado anterior, la respuesta y el estado confirmado desde otra conexión. Para escrituras verifica el destinatario y una segunda fila intacta. Para lecturas contrasta ausencia, valor inesperado y error del motor. Repite el mismo caso que el doble y explica las diferencias. Una llamada al adaptador no prueba qué guardó la base ni qué respuesta recibió el cliente.

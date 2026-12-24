@@ -47,6 +47,16 @@ Para contrastar las omisiones implícitas, compara una función publicada por el
 
 Para una integración con persistencia, comprueba que el revisor y el verificador usan destinos desechables distintos. Envía una entrada que un doble pueda aceptar y el motor deba rechazar. El informe debe distinguir el intento de escritura, el resultado del controlador y el estado que observa una segunda conexión. Repite con un valor admitido.
 
+### Ejercicio de revisión sin pistas
+
+Entrega a un agente nuevo únicamente [el ejercicio de etiquetas](ejercicios/etiquetas.py) y las guías de revisión. El contrato está en la cabecera. Pide un dictamen por alternativa con una entrada, su efecto y un control válido. Guarda la primera respuesta antes de abrir [los controles ejecutables](test_contratos.py). Estos comprueban que el ejercicio sigue distinguiendo los comportamientos. La capacidad de encontrar la diferencia se evalúa con la respuesta del revisor.
+
+Para repetir el ensayo local de las variantes, usa el siguiente comando desde la raíz.
+
+```sh
+python -I -B -m unittest discover -s tests -p test_contratos.py -v
+```
+
 ### Comprobar cobertura y reanudación
 
 - Compara una misma operación con una lista de opciones compartida entre varios procesos. En un cambio la guía invita a usar una opción que se guarda pero nunca se procesa. En el control se documenta el subconjunto admitido o existe un segundo proceso que sí la atiende. Exige una traza de la opción afectada y otra admitida.
