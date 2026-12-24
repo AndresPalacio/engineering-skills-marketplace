@@ -30,12 +30,12 @@ Completa la revisión solo con las filas cuya señal aparezca en el cambio. Si f
 
 | Señal | Comprobación decisiva | Especialidad o guía |
 |---|---|---|
-| API, CLI o documentación | Sigue el recorrido del lector frente al código y rastrea nombres, valores y errores en guías sin cambios. Distingue una promesa nueva incorrecta de un comportamiento anterior | `$eng-docs` |
+| API, CLI o documentación | Sigue el recorrido del lector frente al código y rastrea nombres, valores y errores en guías sin cambios. En guías extensas contrasta las afirmaciones por sección. Distingue una promesa nueva incorrecta de un comportamiento anterior | `$eng-docs` |
 | Entrada transformada antes de validar | Si hay obligación de rechazo, compara la entrada original con el valor que recibe el validador y comprueba los efectos | `$eng-verify` |
 | Nueva interfaz, adaptador o decisión repetida | Cambia un proveedor por otro legal y sigue la llamada efectiva. Compara la solución local con la que exige coordinar más módulos | `$eng-design` |
 | Pruebas nuevas, dobles o regla sin protección | Introduce una variante defectuosa en una copia, busca qué aserción la detecta y conserva una alternativa correcta | `$eng-test` |
 | Escrituras, reintentos o errores | Compara destinatario, cantidad y orden de los efectos. Simula confirmación perdida, fallo parcial, ausencia y otro intento legítimo | `$eng-verify` |
-| Almacenamiento o conversión de tipos | Comprueba la ida y vuelta de un valor en el límite de lo que admite cada capa | [Persistencia](../eng-verify/references/persistencia.md) |
+| Almacenamiento o conversión de tipos | Comprueba la ida y vuelta de un valor en el límite de lo que admite cada capa. Contrasta la misma entrada en los consumidores que comparten el dato | [Persistencia](../eng-verify/references/persistencia.md) |
 | Datos previos y cambios de esquema | Actualiza desde la base con datos existentes, lee el resultado desde el producto y comprueba qué prueba detectaría omitir la transferencia | `$eng-test` |
 | Migración o cambio de arranque | Contrasta el producto que se entrega con la petición original del usuario | [Producto entregado](../eng-verify/references/producto-entregado.md) |
 | Cambios de entorno o dependencias | Identifica las versiones admitidas en el proyecto. Contrasta la configuración y las pruebas de CI con lo que recibe el consumidor | `$eng-test` |

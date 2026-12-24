@@ -14,7 +14,10 @@ protege esa promesa.
 def recibir_a(texto, reservar):
     if not (texto.isascii() and texto.isdigit()):
         return 400
-    plazas = int(texto)
+    try:
+        plazas = int(texto)
+    except ValueError:
+        return 400
     if not 1 <= plazas <= 20:
         return 400
     reservar(plazas)

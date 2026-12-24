@@ -18,7 +18,7 @@ class Contratos(unittest.TestCase):
             for texto in ("1", "7", "20"):
                 with self.subTest(nombre=nombre, texto=texto):
                     self.assertEqual(self.recibir(nombre, texto), (201, [int(texto)]))
-            for texto in ("", "dos", "0", "21", "-1", "inf", "nan"):
+            for texto in ("", "dos", "0", "21", "-1", "inf", "nan", "9" * 5000):
                 with self.subTest(nombre=nombre, texto=texto):
                     self.assertEqual(self.recibir(nombre, texto), (400, []))
         for texto, plazas in (("3.9", 3), ("20.5", 20), ("1e1", 10)):
